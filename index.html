@@ -36,7 +36,7 @@
       <h1 class="en">Press play.<br><em>Your wallpaper becomes video.</em></h1>
       <p class="lead ko">Spotify나 Apple Music에서 곡이 나오는 동안, 그 곡에 건 영상·사진이 맥의 바탕화면에 깔립니다. 음악이 멈추면 원래 배경화면으로 돌아옵니다.</p>
       <p class="lead en">While a song plays in Spotify or Apple Music, the video or photo set for that song fills your Mac's desktop. When the music stops, your own wallpaper comes back.</p>
-      <a class="cta" href="https://fqheehwemgrlnejwmnby.supabase.co/storage/v1/object/public/releases/Synth.dmg">
+      <a class="cta" href="https://github.com/JIPGERIA/synth/releases/latest/download/Synth.dmg">
         <span class="ko">맥용 내려받기</span><span class="en">Download for Mac</span>
       </a>
       <div class="meta">
@@ -121,10 +121,10 @@
     document.documentElement.lang = next;
     try { localStorage.setItem("lang", next); } catch (e) {}
   });
-  // 버전은 앱이 업데이트를 확인할 때 읽는 바로 그 파일에서 읽는다. 못 읽으면 안 보일 뿐이다.
-  fetch("https://fqheehwemgrlnejwmnby.supabase.co/storage/v1/object/public/releases/latest.json", { cache: "no-store" })
+  // 가장 최근 배포의 태그("v0.9.16")에서 읽는다. 못 읽으면 안 보일 뿐이다.
+  fetch("https://api.github.com/repos/JIPGERIA/synth/releases/latest")
     .then(function (r) { return r.json(); })
-    .then(function (j) { if (/^[0-9.]+$/.test(j.version)) document.getElementById("ver").textContent = " · v" + j.version; })
+    .then(function (j) { if (/^v[0-9.]+$/.test(j.tag_name)) document.getElementById("ver").textContent = " · " + j.tag_name; })
     .catch(function () {});
 </script>
 </body>
